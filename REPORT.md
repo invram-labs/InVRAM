@@ -10,7 +10,7 @@ CJ Workspace · `chris@cjworkspace.com`
 
 Fine-tuning and reinforcement learning (RL) on modern large language models typically demand **3×–6× more GPU memory** than serving the same model at 4-bit or 8-bit inference precision. As a result, practitioners who serve a 14B–27B model on a single 16 GB–32 GB GPU cannot adapt or run verifiable RL on that model locally.
 
-We present **InVRAM** and its core lifting mechanism, **BitLift** (*"Train Ultra-Low, Lift Clean"*): an empirical systems pipeline that executes **LoRA SFT**, **full-weight rotating active-layer training (Paradigm B)**, and **Reverse-Asymmetric Verifiable RL** inside—or below—the inference VRAM envelope using sensitivity-packed `2.0–4.7` bits-per-parameter (`b/p`) weights, then lifts learned updates directly onto **untouched 4-bit, 8-bit, or 16-bit target weights** with **zero offline pretraining and zero calibration passes**.
+We present **InVRAM** and its core lifting mechanism, **BitLift** (*"Train Low, Lift Clean"*): an empirical systems pipeline that executes **LoRA SFT**, **full-weight rotating active-layer training (Paradigm B)**, and **Reverse-Asymmetric Verifiable RL** inside—or below—the inference VRAM envelope using sensitivity-packed `2.0–4.7` bits-per-parameter (`b/p`) weights, then lifts learned updates directly onto **untouched 4-bit, 8-bit, or 16-bit target weights** with **zero offline pretraining and zero calibration passes**.
 
 Our central lifting mechanism, **BitLift $E_0$-decontamination**, removes only the positive component of each row's learned update $\Delta$ that aligns with the step-0 quantization residual $E_0 = W_{\text{target}} - W_{\text{low}}$:
 $$\Delta \leftarrow \Delta - \beta\,\max\!\left(0,\;\frac{\langle \Delta, E_0 \rangle}{\|E_0\|_2^2}\right) E_0.$$

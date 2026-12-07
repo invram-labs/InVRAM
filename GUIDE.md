@@ -7,8 +7,8 @@ This guide walks you through running **BitLift SFT**, **16-bit & Scalar-Shrinkag
 ## 1. Install (60 Seconds)
 
 ```bash
-git clone https://github.com/invram-labs/invram.git
-cd invram
+git clone https://github.com/invram-labs/InVRAM.git
+cd InVRAM
 pip install -e .
 
 # Run the 10-second verification demo (verifies exact E0-decontamination & 6.4x uint8 packing):

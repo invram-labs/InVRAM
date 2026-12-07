@@ -126,7 +126,7 @@ def fig1_hero_27b():
         ratio = vram_16[idx] / h
         ax2.text(bar.get_x() + bar.get_width()/2, h + 1.2, f"{h:.1f}G\n({ratio:.1f}×)", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=TEAL)
 
-    fig.suptitle("Train Ultra-Low, Lift Clean — Matched 27B Showdown Across SFT, Full-Weight & RL", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("Train Low, Lift Clean — Matched 27B Showdown Across SFT, Full-Weight & RL", fontsize=13.5, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(os.path.join(OUT_DIR, "fig1_hero_27b_showdown.png"), dpi=300)
     plt.close(fig)

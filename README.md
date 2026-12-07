@@ -1,4 +1,4 @@
-# InVRAM — Train Ultra-Low, Lift Clean (`BitLift`)
+# InVRAM — Train Low, Lift Clean (`BitLift`)
 
 **Single-GPU SFT, Full-Weight Training, and Verifiable RL Inside the Inference VRAM Footprint.**
 

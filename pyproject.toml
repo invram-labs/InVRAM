@@ -25,8 +25,8 @@ dependencies = [
 figures = ["matplotlib>=3.8.0", "numpy>=1.26.0"]
 
 [project.urls]
-Homepage = "https://github.com/invram-labs/invram"
-Repository = "https://github.com/invram-labs/invram"
+Homepage = "https://github.com/invram-labs/InVRAM"
+Repository = "https://github.com/invram-labs/InVRAM"
 
 [tool.setuptools.packages.find]
 include = ["invram*"]
