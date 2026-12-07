@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{InVRAM: Single-GPU SFT, Full-Weight Training, and Verifiable RL Inside the Inference VRAM Footprint via BitLift}}
+\author{
+  Christopher J. H. Christensen \\
+  CJ Workspace \\
+  \texttt{chris@cjworkspace.com}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fine-tuning and reinforcement learning (RL) on modern large language models typically require 3$\times$--6$\times$ more GPU memory than serving the same model at 4-bit or 8-bit inference precision, preventing single-GPU practitioners from adapting 14B--27B models locally. We introduce \textbf{InVRAM} and its core lifting mechanism, \textbf{BitLift} (\emph{``Train Ultra-Low, Lift Clean''}): an empirical systems pipeline that executes LoRA SFT, full-weight rotating active-layer training (Paradigm~B), and Reverse-Asymmetric Verifiable RL inside the inference VRAM envelope using sensitivity-packed 2.0--4.7 bits-per-parameter (\texttt{b/p}) weights, then lifts learned deltas onto untouched 4-bit, 8-bit, or 16-bit target weights with zero offline pretraining and zero calibration passes.
+
+BitLift applies one-sided row-wise \textbf{$E_0$-decontamination}, removing only the positive projection of each row's update $\Delta_r$ along the step-0 quantization residual $E_{0,r} = W_{\text{target},r} - W_{\text{low},r}$:
+\[
+\Delta_r \leftarrow \Delta_r - \beta\,\max\!\left(0,\;\frac{\langle \Delta_r, E_{0,r} \rangle}{\|E_{0,r}\|_2^2 + \varepsilon}\right) E_{0,r}.
+\]
+Across 7 model scales (1B--27.3B), 3 families (OLMo-2, Qwen2.5/3.8, Llama-3.1), 3 GPU tiers (RTX~4060 8\,GB, V100 32\,GB, RTX~PRO~6000 Blackwell 102\,GB), and 2 verifiable domains (GSM8K math and MBPP Python coding) with matched 16-bit controls: (1) on \texttt{Qwen3.8-27B}, BitLift LoRA SFT ties native 55.8\,GB 16-bit LoRA (\textbf{90.6\% / 89.1\%}) in \textbf{12.06\,GB} VRAM (4.6$\times$ less); (2) matched 2-round Reverse-Asymmetric RL reaches \textbf{76.6\%} in \textbf{13.68\,GB} vs.\ \textbf{59.4\%} for reference-free 16-bit RL in 55.81\,GB (\textbf{+17.2 pts}, 4.1$\times$ less VRAM); (3) combining a Coherence Gate ($\Delta_{\text{prose}} \le 0.6$) with a lightweight 30\,MB GPU low-rank continuous delta buffer solves full-weight Paradigm~B, beating 16-bit BAdam on 1B--14B and reaching \textbf{85.9\%} on 27B in \textbf{25.06\,GB} (vs.\ 61.52\,GB); (4) directional $E_0$-decontamination preserves \textbf{84.2\%} on 14B while scalar shrinkage ($\lambda{=}0.85, 0.70$) collapses to 68.3\% and 36.7\%; and (5) exact $O(L)$ query-chunked causal SDPA unlocks \textbf{16,384-token} backprop on 27B at \textbf{26.09\,GB} on a single 32\,GB V100. The core BitLift reference library, 27B shard-by-shard packer, standalone SFT/RL scripts, and all 34 verified JSON logs are released under GNU AGPL-3.0 (dual-licensed for commercial use).
+\end{abstract}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig1_hero_27b_showdown.png}
+\caption{\textbf{Matched 27.3B Showdown (\texttt{Qwen3.8-27B}, $n{=}64$).} InVRAM + BitLift ties 55.8\,GB 16-bit LoRA in 12.1\,GB, trains all 64/64 layers via full-weight Paradigm~B in 25.1\,GB (lower val loss than 61.5\,GB 16-bit BAdam), and outperforms reference-free 16-bit RL by +17.2 points in 13.7\,GB VRAM.}
+\label{fig:hero27b}
+\end{figure}
+
+\section{Introduction}
+Serving a 4-bit ($\sim$15\,GB) or 8-bit ($\sim$23\,GB) 27B language model on a single 16--32\,GB GPU is routine today, yet post-training that same model via standard 16-bit LoRA (55.8\,GB), block-coordinate full-weight training (BAdam, 61.5\,GB), or verifiable RL (55.8--110\,GB) immediately forces multi-GPU clusters. This serving--training gap directly blocks an increasingly important deployment path: replacing monolithic general-purpose cloud models with \textbf{portfolios of hyper-specialized compact models (1B--27B)} that outperform much larger generalists on narrow domains, trained, fine-tuned, and continually adapted \emph{directly on the same GPU that serves them day to day}. Existing low-bit training pipelines either serve on the quantized training backbone (QLoRA~\cite{dettmers2023qlora}, LQ-LoRA~\cite{guo2024lqlora}, LowRA~\cite{lowra2025}), require 13M--105M tokens of offline continual pretraining to align a pruned surrogate before SFT LoRA recovery (LoRAM/QLoRAM~\cite{zhang2025loram}), or retain 16-bit weights in VRAM (BAdam~\cite{luo2024badam}, PocketRL~\cite{pocketrl2026}).
+
+We show that calibration-free, zero-pretraining lifting from ultra-low-bit surrogates onto untouched 4-bit, 8-bit, and 16-bit target weights is practical across SFT, full-weight training, and verifiable RL when four engineering mechanisms work together: (1) sensitivity-ranked 2b/4b/8b packing gated by a base-prose \textbf{Coherence Gate} ($\Delta_{\text{prose}} \le 0.6$); (2) \textbf{BitLift} directional $E_0$-decontamination; (3) a frozen GPU rank-16 SVD \textbf{Delta Buffer} preventing repacking erasure in rotating full-weight Paradigm~B; and (4) \textbf{Reverse-Asymmetric RL} (sharp 4b/8b rollouts, ultra-low-bit backward, clean $E_0$-lift).
+
+\section{Method}
+
+\subsection{Sensitivity-Packed Surrogates and the Coherence Gate}
+Target linear layers (excluding embeddings and LM head) are scored on CPU using weight-outlier kurtosis and packed into real \texttt{uint8} asymmetric group-wise tensors (\texttt{group\_size=64}) along a tier ladder \texttt{T0}--\texttt{T6} spanning 2.03--4.67~\texttt{b/p}. Before training, we evaluate cross-entropy loss on a small general-English prose probe and measure $\Delta_{\text{prose}} = \mathcal{L}_{\text{prose}}(W_{\text{low}}) - \mathcal{L}_{\text{prose}}(W_{\text{target}})$, stepping up the ladder until $\Delta_{\text{prose}} \le \tau$ ($\tau{=}0.6$ for full-weight Paradigm~B and RL; $\tau{=}1.8$ for LoRA SFT). Empirically, 75\% 2-bit (\texttt{T0}) prose degradation decreases monotonically with model scale across Qwen models: $+4.50$ (1.5B) $\to$ $+1.33$ (7B) $\to$ $+1.09$ (14B) $\to$ $+0.49$ (27B).
+
+\subsection{BitLift: Directional $E_0$-Decontamination}
+Quantizing untouched target weights $W_{\text{target}}$ to $W_{\text{low}}$ creates a step-0 residual $E_0 = W_{\text{target}} - W_{\text{low}}$. Gradient descent on $W_{\text{low}}$ produces an update $\Delta = \Delta_{\text{task}} + \Delta_{\text{repair}}$ that mixes genuine task adaptation with error-repair components aligned with $+E_0$. Pasting $\Delta$ directly onto $W_{\text{target}}$ double-applies $\Delta_{\text{repair}}$. BitLift removes only the positive row-wise projection onto $E_0$:
+\begin{equation}
+\Delta_r^{\text{clean}} = \Delta_r - \beta\,\max\!\left(0,\;\frac{\langle \Delta_r, E_{0,r} \rangle}{\|E_{0,r}\|_2^2 + \varepsilon}\right) E_{0,r}, \qquad \beta = 1.0.
+\label{eq:bitlift}
+\end{equation}
+Orthogonal task directions ($\langle \Delta_r, E_{0,r} \rangle = 0$) and anti-aligned directions ($\langle \Delta_r, E_{0,r} \rangle < 0$) pass through completely unattenuated.
+
+\subsection{Paradigm B + Continuous Delta Buffer, Reverse-Asymmetric RL, and Systems Plumbing}
+\textbf{Paradigm~B:} We rotate one transformer block at a time into active FP32/BF16 AdamW training while inactive layers remain packed in \texttt{uint8}. After each block's steps, its full delta is stored on host/disk and a lightweight low-rank continuous residual buffer ($\sim$30\,MB total on GPU) is attached to the inactive packed layer so repacking never erases small updates.
+\textbf{Reverse-Asymmetric RL:} Candidate rollouts are generated from sharp 4-bit or 8-bit serving weights, graded by deterministic verifiers (exact GSM8K math or subprocess MBPP unit tests), trained via ultra-low-bit backward (2.0--2.7~\texttt{b/p}), and BitLifted back onto the serving weights.
+\textbf{Systems Plumbing:} A shard-by-shard \texttt{safetensors} packer packs 55.6\,GB \texttt{Qwen3.8-27B} in $<$6\,GB CPU RAM, and checkpointed query-chunked causal SDPA (\texttt{q\_chunk=256}, $<$1e-6 numerical error vs.\ PyTorch SDPA) replaces quadratic Volta math attention to unlock 16,384-token backprop on a single 32\,GB V100.
+
+\section{Experiments}
+
+We evaluate across RTX~4060 (8\,GB, BF16), Tesla~V100 (32\,GB, FP16+GradScaler), and RTX~PRO~6000 Blackwell (102\,GB, BF16). Every comparison matches training splits, effective batch size, step counts, learning rates, prompts, and greedy evaluation budgets ($n{=}64$ on 27B, $n{=}120$ on 14B, $n{=}150$ on 1B--8B, $n{=}300$ on long-horizon). On \texttt{Qwen3.8-27B}, all 6 arms use identical raw non-chat prompts capped at 160 output tokens (base 37.5\%--42.2\%; native long-thinking chat accuracy is $\sim$95\%), isolating rapid adaptation under matched budgets.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Matched 27.3B Showdown (\texttt{Qwen3.8-27B}, GSM8K $n{=}64$).} All rows share the exact matched \textbf{8-bit} evaluation column (`—` = precision not evaluated on that GPU; 16-bit 27B at 53.8\,GB exceeds a single 32\,GB V100). On all 1B--14B scales where 16-bit fits, 16-bit lift matches or beats 8-bit lift (Table~\ref{tab:scales}).}
+\label{tab:27b}
+\begin{tabular}{llrrrrrr}
+\toprule
+Regime & Method & Peak VRAM & 4-bit & \textbf{8-bit (Matched)} & 16-bit & Loss (8b) & Prose (8b) \\
+\midrule
+Base & Untrained Base & --- & 37.5\% & 42.2\% & 40.6\% & 0.671 & 2.445 \\
+\midrule
+LoRA SFT & Native 16-bit LoRA (Blackwell) & 55.81\,GB & --- & 90.6\% & 89.1\% & 0.486 & 2.416 \\
+ & \textbf{InVRAM BitLift 2.03\,b/p (V100)} & \textbf{12.06\,GB} & \textbf{90.6\%} & \textbf{89.1\%} & --- & \textbf{0.472} & 2.424 \\
+\midrule
+Full-Weight & Native 16-bit BAdam (Blackwell) & 61.52\,GB & --- & 89.1\% & 89.1\% & 0.484 & 2.444 \\
+ & \textbf{InVRAM BitLift 4.67\,b/p PB (V100)} & \textbf{25.06\,GB} & \textbf{85.9\%} & \textbf{85.9\%} & --- & \textbf{0.463} & 2.443 \\
+\midrule
+2-Rd RL & Native 16-bit RL (Blackwell) & 55.81\,GB & --- & 59.4\% & 59.4\% & 0.798 & 2.440 \\
+ & \textbf{InVRAM BitLift 2.03\,b/p RL (Blackwell)} & \textbf{13.68\,GB} & --- & \textbf{76.6\% (+17.2)} & --- & \textbf{0.681} & \textbf{2.424} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Cross-Scale \& Cross-Domain Summary (1B--14B).} Best lifted accuracy vs.\ matched 16-bit control.}
+\label{tab:scales}
+\begin{tabular}{llrrr}
+\toprule
+Model \& Task & Regime & 16-bit Control & InVRAM BitLift (b/p, VRAM) & $\Delta$ vs.\ 16b \\
+\midrule
+OLMo-2-1B GSM8K & Full-Weight PB & 4.48\,GB $\to$ 27.3\% & 4.27\,b/p, 2.79\,GB $\to$ \textbf{38.0\%} & \textbf{+10.7} \\
+Qwen2.5-1.5B GSM8K & Full-Weight PB & 4.43\,GB $\to$ 58.0\% & 4.22\,b/p, 2.87\,GB $\to$ \textbf{66.0\%} & \textbf{+8.0} \\
+Qwen2.5-3B GSM8K & LoRA SFT & 7.13\,GB $\to$ 64.7\% & 3.66\,b/p, 3.23\,GB $\to$ \textbf{64.7\%} & \textbf{0.0} \\
+Qwen2.5-7B GSM8K & Full-Weight PB & 19.99\,GB $\to$ 74.7\% & 3.93\,b/p, 10.06\,GB $\to$ \textbf{77.3\%} & \textbf{+2.6} \\
+Qwen2.5-7B MBPP Code & LoRA SFT & 16.70\,GB $\to$ 58.0\% & 2.18\,b/p, 5.26\,GB $\to$ \textbf{64.0\%} & \textbf{+6.0} \\
+Qwen2.5-7B MBPP Code & 2-Rd Coding RL & 16.67\,GB $\to$ 60.0\% & 2.18\,b/p, 5.26\,GB $\to$ \textbf{62.0\%} & \textbf{+2.0} \\
+Llama-3.1-8B GSM8K & Full-Weight PB & 20.44\,GB $\to$ 32.7\% & 2.72\,b/p, 8.83\,GB $\to$ \textbf{42.7\%} & \textbf{+10.0} \\
+Llama-3.1-8B GSM8K & 3-Rd RL & 17.28\,GB $\to$ 34.0\% & 2.72\,b/p, 5.69\,GB $\to$ \textbf{36.0\%} & \textbf{+2.0} \\
+Qwen2.5-14B GSM8K & Full-Weight PB & 35.22\,GB $\to$ 77.5\% & 4.01\,b/p, 15.53\,GB $\to$ \textbf{84.2\%} & \textbf{+6.7} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mechanism Proof, Long-Horizon Stability, and 16K Context Scaling}
+Figure~\ref{fig:mech} rules out two key confounds. On \texttt{Qwen2.5-14B} Paradigm~B ($n{=}120$), directional \texttt{E0\_only} preserves \textbf{84.2\%} (16b) / \textbf{83.3\%} (8b), whereas blind scalar shrinkage craters to 68.3\% ($\lambda{=}0.85$) and 36.7\% ($\lambda{=}0.70$). On \texttt{Llama-3.1-8B} 3-round RL ($n{=}150$), 16-bit RL degrades prose at all tested learning rates ($2\text{e-}4, 1\text{e-}4, 5\text{e-}5$, even at small update norm $\|\Delta W\|_F{=}2.25$), while BitLift 2.72\,b/p takes the largest norm (9.63) and improves prose ($3.239$ vs.\ base $3.262$).
+
+Figure~\ref{fig:pb} shows both the 2-bit scale-tolerance law and the 2$\times$2 Paradigm~B ablation: neither Coherence Gate nor DeltaBuf alone matches both together (`Qwen2.5-1.5B`: 8.7\% baseline $\to$ 4.0\% Fix~B only $\to$ 58.7\% Fix~A only $\to$ \textbf{66.0\%} Fix~A+B). Figure~\ref{fig:lh} establishes our long-horizon Outer-Loop rule over 1,868 steps ($n{=}300$): \textbf{LoRA strongly benefits from Outer-Loop Refresh} (SFT: 55.0\% $\to$ \textbf{63.0\%}, +6.7 vs.\ 16-bit; 8-Rd RL: 52.0\% $\to$ \textbf{63.3\%}, +3.6 vs.\ 16-bit), whereas \textbf{Paradigm~B prefers 0-Loop} (58.7\% vs.\ 57.0\% SFT; 56.3\% vs.\ 50.3\% PB-RL) because re-packing resets its continuous DeltaBuf. On \texttt{Llama-3.1-8B} 1,868-step SFT ($n{=}300$, V100, $\Delta_{\text{prose}}{=}+0.55$), 0-Loop BitLift (6.73\,GB) beats 16-bit LoRA (\textbf{65.7\%} 16b E0 / \textbf{65.0\%} 8b E0, prose 3.278 vs.\ 16-bit's 64.7\% / 63.3\%, 18.34\,GB, prose 3.476), while 1-Outer-Loop achieves lower val loss (0.575 vs.\ 0.585) at 61.3\% due to the decaying LR tail after adapter reset. Finally, Figure~\ref{fig:sys} verifies 4.6$\times$ VRAM reduction across 1B--27B and \textbf{16,384-token} backprop on \texttt{Qwen3.8-27B} at \textbf{26.09\,GB} on one 32\,GB V100.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig2_e0_vs_shrinkage_and_isonorm.png}
+\caption{\textbf{Mechanism Proof.} (A) Directional \texttt{E0\_only} vs.\ blind scalar shrinkage on \texttt{Qwen2.5-14B}. (B) Iso-Update-Norm RL control on \texttt{Llama-3.1-8B}.}
+\label{fig:mech}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig3_scale_tolerance_and_pb_fix.png}
+\caption{\textbf{Scale-Tolerance Law \& Paradigm~B Ablation.} Larger models tolerate 75\% 2-bit cleanly (\texttt{Qwen3.8-27B} passes $\Delta_{\text{prose}} \le 0.6$ on \texttt{T0}), and Fix~A+B together outperform 16-bit BAdam.}
+\label{fig:pb}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig4_long_horizon_outer_loop.png}
+\caption{\textbf{Long-Horizon Stability ($n{=}300$).} LoRA SFT (1,868 steps) and 8-round LoRA RL gain +8.0 to +11.3 pts from Outer-Loop Refresh; full-weight Paradigm~B prefers 0-Loop.}
+\label{fig:lh}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig5_vram_envelope_and_16k_context.png}
+\caption{\textbf{Systems Envelope.} (A) LoRA peak VRAM across 7 scales (1B--27B). (B) Exact $O(L)$ chunked causal SDPA unlocks 16,384-token backprop on 27B on one 32\,GB V100.}
+\label{fig:sys}
+\end{figure}
+
+\section{Limitations and Future Work}
+We highlight four explicit boundaries: (1) violating the Coherence Gate ($\Delta_{\text{prose}} > 0.6$) stalls small-batch RL (\texttt{Qwen2.5-14B} at 2.47\,b/p, $\Delta_{\text{prose}}{=}+1.08$, reached only 26.7\% vs.\ 16-bit's 84.2\%); (2) our 27B RL win is against matched-budget \emph{reference-free} 16-bit RL, whereas adding a second 55\,GB reference model ($\sim$110\,GB VRAM) with explicit KL tuning would likely close the gap at 8$\times$ the memory; (3) this v1 reference repo unpacks \texttt{uint8} weights in eager PyTorch (1.8--2.5$\times$ slower per step than native BF16), which Wave-2 fused Triton/CUDA kernels will eliminate; and (4) MoE models storing experts in fused 3D parameter tensors (e.g., \texttt{OLMoE}) require native 3D expert packing in Phase~2.
+
+\begin{thebibliography}{9}
+\bibitem{dettmers2023qlora} T.~Dettmers et al., ``QLoRA: Efficient Finetuning of Quantized LLMs,'' \emph{NeurIPS}, 2023.
+\bibitem{guo2024lqlora} H.~Guo et al., ``LQ-LoRA: Low-rank Plus Quantized Matrix Decomposition for Efficient Language Model Finetuning,'' \emph{ICLR}, 2024.
+\bibitem{lowra2025} Z.~Zhou et al., ``LowRA: Accurate and Efficient LoRA Fine-Tuning of LLMs under 2 Bits,'' \emph{ICML}, 2025.
+\bibitem{luo2024badam} Q.~Luo et al., ``BAdam: A Memory Efficient Full Parameter Optimization Method for Large Language Models,'' \emph{NeurIPS}, 2024.
+\bibitem{zhang2025loram} Z.~Zhang et al., ``Train Small, Recover Big: Memory-Efficient Fine-Tuning via LoRAM and QLoRAM,'' \emph{arXiv:2502.13533}, 2025.
+\bibitem{pocketrl2026} PocketRL Authors, ``PocketRL: Memory-Efficient Reinforcement Learning for LLMs on Consumer GPUs,'' \emph{arXiv:2611.37942}, 2026.
+\end{thebibliography}
+
+\end{document}

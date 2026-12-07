@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invram"
+version = "0.1.0"
+description = "InVRAM + BitLift: Single-GPU SFT, Full-Weight Training, and Verifiable RL Inside the Inference VRAM Footprint"
+readme = "README.md"
+license = {text = "AGPL-3.0-only"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Christopher J. H. Christensen", email = "chris@cjworkspace.com"}
+]
+keywords = ["llm", "quantization", "lora", "rl", "vram", "low-bit-training", "bitlift", "invram"]
+dependencies = [
+    "torch>=2.2.0",
+    "transformers>=4.45.0",
+    "safetensors>=0.4.0",
+    "accelerate>=0.30.0",
+    "datasets>=2.18.0",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.8.0", "numpy>=1.26.0"]
+
+[project.urls]
+Homepage = "https://github.com/invram-labs/invram"
+Repository = "https://github.com/invram-labs/invram"
+
+[tool.setuptools.packages.find]
+include = ["invram*"]

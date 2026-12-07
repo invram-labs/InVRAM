@@ -1,0 +1,192 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "gpu": "NVIDIA GeForce RTX 4060 (SM89)",
+  "total_params_B": 1.54,
+  "n_train": 7473,
+  "epochs": 2,
+  "steps_per_epoch": 934,
+  "total_steps": 1868,
+  "n_acc": 300,
+  "max_len": 384,
+  "base_16bit": {
+    "static_gb": 3.09,
+    "task_loss": 1.0267,
+    "gsm_acc": 1.7,
+    "prose": 2.9535
+  },
+  "base_8bit": {
+    "static_gb": 2.14,
+    "task_loss": 1.0249,
+    "gsm_acc": 1.7,
+    "prose": 2.9754
+  },
+  "wall_time_s": 14561.7,
+  "selected_tier": "T3: 10%8b + 60%4b + 30%2b",
+  "eff_bp": 3.37,
+  "tier_history": [
+    {
+      "tier": "T0: 5%8b + 20%4b + 75%2b",
+      "eff_bp": 2.22,
+      "static_gb": 1.17,
+      "prose": 7.4768,
+      "delta_prose": 4.5014
+    },
+    {
+      "tier": "T1: 5%8b + 35%4b + 60%2b",
+      "eff_bp": 2.59,
+      "static_gb": 1.23,
+      "prose": 6.2174,
+      "delta_prose": 3.242
+    },
+    {
+      "tier": "T2: 10%8b + 40%4b + 50%2b",
+      "eff_bp": 2.92,
+      "static_gb": 1.28,
+      "prose": 5.8401,
+      "delta_prose": 2.8647
+    },
+    {
+      "tier": "T3: 10%8b + 60%4b + 30%2b",
+      "eff_bp": 3.37,
+      "static_gb": 1.37,
+      "prose": 4.6778,
+      "delta_prose": 1.7024
+    }
+  ],
+  "arm1_16bit_control": {
+    "peak_train_gb": 4.97,
+    "train_s": 1901.1,
+    "epoch1": {
+      "eval_16bit": {
+        "static_gb": 3.11,
+        "task_loss": 0.5247,
+        "gsm_acc": 57.3,
+        "prose": 2.9896
+      },
+      "eval_8bit": {
+        "static_gb": 2.15,
+        "task_loss": 0.525,
+        "gsm_acc": 58.7,
+        "prose": 3.0038
+      }
+    },
+    "epoch2": {
+      "eval_16bit": {
+        "static_gb": 3.11,
+        "task_loss": 0.5623,
+        "gsm_acc": 56.3,
+        "prose": 3.0053
+      },
+      "eval_8bit": {
+        "static_gb": 2.15,
+        "task_loss": 0.5635,
+        "gsm_acc": 55.7,
+        "prose": 3.0035
+      }
+    }
+  },
+  "packed_epoch1_shared": {
+    "peak_train_gb": 3.23,
+    "train_s": 1859.4,
+    "lift_16b_e0": {
+      "static_gb": 3.11,
+      "task_loss": 0.5341,
+      "gsm_acc": 57.3,
+      "prose": 3.2026
+    },
+    "lift_8b_e0": {
+      "static_gb": 2.15,
+      "task_loss": 0.5363,
+      "gsm_acc": 57.7,
+      "prose": 3.2005
+    }
+  },
+  "arm2_packed_0loop": {
+    "peak_train_gb": 3.23,
+    "train_s": 3752.3,
+    "epoch1": {
+      "lift_16b_e0": {
+        "static_gb": 3.11,
+        "task_loss": 0.5341,
+        "gsm_acc": 57.3,
+        "prose": 3.2026
+      },
+      "lift_8b_e0": {
+        "static_gb": 2.15,
+        "task_loss": 0.5363,
+        "gsm_acc": 57.7,
+        "prose": 3.2005
+      }
+    },
+    "epoch2": {
+      "lift_16b_dir": {
+        "static_gb": 3.11,
+        "task_loss": 0.5588,
+        "gsm_acc": 55.3,
+        "prose": 3.1809
+      },
+      "lift_8b_dir": {
+        "static_gb": 2.15,
+        "task_loss": 0.5586,
+        "gsm_acc": 54.3,
+        "prose": 3.2078
+      },
+      "lift_16b_e0": {
+        "static_gb": 3.11,
+        "task_loss": 0.5584,
+        "gsm_acc": 55.0,
+        "prose": 3.1858
+      },
+      "lift_8b_e0": {
+        "static_gb": 2.15,
+        "task_loss": 0.5585,
+        "gsm_acc": 54.7,
+        "prose": 3.2109
+      }
+    }
+  },
+  "arm3_packed_1loop": {
+    "peak_train_gb": 3.23,
+    "train_s": 3750.7,
+    "epoch1": {
+      "lift_16b_e0": {
+        "static_gb": 3.11,
+        "task_loss": 0.5341,
+        "gsm_acc": 57.3,
+        "prose": 3.2026
+      },
+      "lift_8b_e0": {
+        "static_gb": 2.15,
+        "task_loss": 0.5363,
+        "gsm_acc": 57.7,
+        "prose": 3.2005
+      }
+    },
+    "epoch2": {
+      "lift_16b_dir": {
+        "static_gb": 3.11,
+        "task_loss": 0.5354,
+        "gsm_acc": 62.3,
+        "prose": 3.2245
+      },
+      "lift_8b_dir": {
+        "static_gb": 2.15,
+        "task_loss": 0.5352,
+        "gsm_acc": 60.3,
+        "prose": 3.2172
+      },
+      "lift_16b_e0": {
+        "static_gb": 3.11,
+        "task_loss": 0.5351,
+        "gsm_acc": 63.0,
+        "prose": 3.2154
+      },
+      "lift_8b_e0": {
+        "static_gb": 2.15,
+        "task_loss": 0.5354,
+        "gsm_acc": 59.7,
+        "prose": 3.2173
+      }
+    }
+  }
+}

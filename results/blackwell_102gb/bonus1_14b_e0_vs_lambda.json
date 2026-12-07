@@ -1,0 +1,49 @@
+{
+  "model": "Qwen/Qwen2.5-14B",
+  "tier": "T4",
+  "eff_bp": 4.01,
+  "peak_train_gb": 15.53,
+  "train_s": 482.8,
+  "evals": {
+    "8bit_direct": {
+      "task_loss": 0.4907,
+      "gsm_acc": 83.3,
+      "prose": 2.7669
+    },
+    "8bit_e0": {
+      "task_loss": 0.4907,
+      "gsm_acc": 83.3,
+      "prose": 2.7706
+    },
+    "8bit_lam_0.85": {
+      "task_loss": 0.5339,
+      "gsm_acc": 62.5,
+      "prose": 2.7701
+    },
+    "8bit_lam_0.70": {
+      "task_loss": 0.6369,
+      "gsm_acc": 35.8,
+      "prose": 2.772
+    },
+    "16bit_direct": {
+      "task_loss": 0.4908,
+      "gsm_acc": 84.2,
+      "prose": 2.7714
+    },
+    "16bit_e0": {
+      "task_loss": 0.4907,
+      "gsm_acc": 84.2,
+      "prose": 2.7736
+    },
+    "16bit_lam_0.85": {
+      "task_loss": 0.5328,
+      "gsm_acc": 68.3,
+      "prose": 2.7732
+    },
+    "16bit_lam_0.70": {
+      "task_loss": 0.6391,
+      "gsm_acc": 36.7,
+      "prose": 2.7751
+    }
+  }
+}

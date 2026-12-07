@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "vram_gb": 34.07,
+  "dtype": "torch.float16",
+  "model": "Qwen/Qwen2.5-7B",
+  "task": "gsm8k",
+  "mode": "control_16bit_badam",
+  "total_params_B": 7.62,
+  "n_train": 480,
+  "n_acc": 150,
+  "base_16bit": {
+    "static_gb": 15.28,
+    "task_loss": 0.9336,
+    "gsm_acc": 4.7,
+    "prose": 2.8841
+  },
+  "peak_train_gb": 19.99,
+  "train_s": 433.8,
+  "eval_16bit": {
+    "static_gb": 15.29,
+    "task_loss": 0.5614,
+    "gsm_acc": 74.7,
+    "prose": 2.8643
+  },
+  "eval_8bit": {
+    "static_gb": 8.44,
+    "task_loss": 0.5601,
+    "gsm_acc": 75.3,
+    "prose": 2.8694
+  },
+  "wall_time_s": 1894.5
+}

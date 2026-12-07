@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "vram_gb": 34.07,
+  "dtype": "torch.float16",
+  "model": "unsloth/Meta-Llama-3.1-8B",
+  "task": "gsm8k",
+  "mode": "control_16bit_lora",
+  "total_params_B": 8.03,
+  "n_train": 480,
+  "n_acc": 150,
+  "base_16bit": {
+    "static_gb": 16.06,
+    "task_loss": 1.1545,
+    "gsm_acc": 22.0,
+    "prose": 3.2619
+  },
+  "peak_train_gb": 17.28,
+  "train_s": 167.7,
+  "eval_16bit": {
+    "static_gb": 16.08,
+    "task_loss": 0.6891,
+    "gsm_acc": 54.7,
+    "prose": 3.2395
+  },
+  "eval_8bit": {
+    "static_gb": 8.81,
+    "task_loss": 0.6889,
+    "gsm_acc": 51.3,
+    "prose": 3.2394
+  },
+  "wall_time_s": 1585.7
+}

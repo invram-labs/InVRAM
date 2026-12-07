@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "vram_gb": 34.07,
+  "dtype": "torch.float16",
+  "model": "unsloth/Meta-Llama-3.1-8B",
+  "task": "gsm8k",
+  "mode": "control_16bit_rl",
+  "total_params_B": 8.03,
+  "n_train": 480,
+  "n_acc": 150,
+  "base_16bit": {
+    "static_gb": 16.06,
+    "task_loss": 1.1545,
+    "gsm_acc": 22.0,
+    "prose": 3.2619
+  },
+  "rl_updater": "lora",
+  "rl_rounds": [
+    {
+      "round": 1,
+      "updater": "lora",
+      "solve_rate": 15.2,
+      "solved_prompts": 28,
+      "winners": 37,
+      "peak_train_gb": 17.26,
+      "train_s": 66.5,
+      "eval_16bit": {
+        "static_gb": 16.08,
+        "task_loss": 1.6299,
+        "gsm_acc": 32.0,
+        "prose": 3.41
+      },
+      "eval_8bit": {
+        "static_gb": 8.81,
+        "task_loss": 1.6297,
+        "gsm_acc": 32.0,
+        "prose": 3.4098
+      }
+    },
+    {
+      "round": 2,
+      "updater": "lora",
+      "solve_rate": 37.9,
+      "solved_prompts": 43,
+      "winners": 73,
+      "peak_train_gb": 17.28,
+      "train_s": 73.5,
+      "eval_16bit": {
+        "static_gb": 16.08,
+        "task_loss": 1.6418,
+        "gsm_acc": 38.0,
+        "prose": 3.4204
+      },
+      "eval_8bit": {
+        "static_gb": 8.81,
+        "task_loss": 1.6411,
+        "gsm_acc": 35.3,
+        "prose": 3.4248
+      }
+    },
+    {
+      "round": 3,
+      "updater": "lora",
+      "solve_rate": 31.6,
+      "solved_prompts": 36,
+      "winners": 59,
+      "peak_train_gb": 17.2,
+      "train_s": 80.7,
+      "eval_16bit": {
+        "static_gb": 16.08,
+        "task_loss": 1.7519,
+        "gsm_acc": 32.0,
+        "prose": 3.4075
+      },
+      "eval_8bit": {
+        "static_gb": 8.81,
+        "task_loss": 1.7551,
+        "gsm_acc": 34.0,
+        "prose": 3.4192
+      }
+    }
+  ],
+  "wall_time_s": 3799.5
+}

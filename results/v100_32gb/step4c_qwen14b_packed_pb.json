@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "vram_gb": 34.07,
+  "dtype": "torch.float16",
+  "model": "Qwen/Qwen2.5-14B",
+  "task": "gsm8k",
+  "mode": "paradigm_b",
+  "total_params_B": 14.77,
+  "n_train": 480,
+  "n_acc": 120,
+  "selected_tier": "T4: 15%8b + 70%4b + 15%2b",
+  "eff_bp": 4.01,
+  "tier_history": [
+    {
+      "tier": "T0: 5%8b + 20%4b + 75%2b",
+      "eff_bp": 2.47,
+      "static_gb": 7.29,
+      "prose": 3.8622,
+      "delta_prose": 1.0853
+    },
+    {
+      "tier": "T1: 5%8b + 35%4b + 60%2b",
+      "eff_bp": 2.7,
+      "static_gb": 7.68,
+      "prose": 3.7763,
+      "delta_prose": 0.9994
+    },
+    {
+      "tier": "T2: 10%8b + 40%4b + 50%2b",
+      "eff_bp": 2.96,
+      "static_gb": 8.09,
+      "prose": 3.7124,
+      "delta_prose": 0.9355
+    },
+    {
+      "tier": "T3: 10%8b + 60%4b + 30%2b",
+      "eff_bp": 3.5,
+      "static_gb": 8.99,
+      "prose": 3.5879,
+      "delta_prose": 0.811
+    },
+    {
+      "tier": "T4: 15%8b + 70%4b + 15%2b",
+      "eff_bp": 4.01,
+      "static_gb": 9.83,
+      "prose": 3.1975,
+      "delta_prose": 0.4206
+    }
+  ],
+  "base_8bit": {
+    "static_gb": 16.19,
+    "task_loss": 0.8462,
+    "gsm_acc": 5.0,
+    "prose": 2.7769
+  },
+  "peak_train_gb": 15.41,
+  "train_s": 1461.0,
+  "lifted_8bit": {
+    "Direct": {
+      "static_gb": 16.2,
+      "task_loss": 0.4896,
+      "gsm_acc": 83.3,
+      "prose": 2.7761
+    },
+    "E0_only": {
+      "static_gb": 16.2,
+      "task_loss": 0.4896,
+      "gsm_acc": 83.3,
+      "prose": 2.776
+    }
+  },
+  "wall_time_s": 5488.5
+}

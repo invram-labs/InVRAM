@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "vram_gb": 34.07,
+  "dtype": "torch.float16",
+  "model": "Qwen/Qwen2.5-7B",
+  "task": "mbpp",
+  "mode": "control_16bit_rl",
+  "total_params_B": 7.62,
+  "n_train": 480,
+  "n_acc": 100,
+  "base_16bit": {
+    "static_gb": 15.28,
+    "task_loss": 0.7379,
+    "mbpp_pass1": 59.0,
+    "prose": 2.8841
+  },
+  "rl_updater": "lora",
+  "rl_rounds": [
+    {
+      "round": 1,
+      "updater": "lora",
+      "solve_rate": 73.4,
+      "solved_prompts": 55,
+      "winners": 107,
+      "peak_train_gb": 16.67,
+      "train_s": 49.7,
+      "eval_16bit": {
+        "static_gb": 15.29,
+        "task_loss": 0.8508,
+        "mbpp_pass1": 61.0,
+        "prose": 2.8971
+      },
+      "eval_8bit": {
+        "static_gb": 8.44,
+        "task_loss": 0.8497,
+        "mbpp_pass1": 61.0,
+        "prose": 2.8982
+      }
+    },
+    {
+      "round": 2,
+      "updater": "lora",
+      "solve_rate": 67.2,
+      "solved_prompts": 50,
+      "winners": 87,
+      "peak_train_gb": 16.66,
+      "train_s": 49.1,
+      "eval_16bit": {
+        "static_gb": 15.29,
+        "task_loss": 0.9923,
+        "mbpp_pass1": 61.0,
+        "prose": 2.9165
+      },
+      "eval_8bit": {
+        "static_gb": 8.44,
+        "task_loss": 0.9929,
+        "mbpp_pass1": 60.0,
+        "prose": 2.9174
+      }
+    }
+  ],
+  "wall_time_s": 1465.7
+}

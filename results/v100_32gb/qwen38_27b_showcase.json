@@ -1,0 +1,76 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "total_params_B": 26.9,
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "vram_gb": 34.07,
+  "base_4bit": {
+    "static_gb": 15.08,
+    "task_loss": 0.6664,
+    "acc": 37.5,
+    "prose": 2.4545
+  },
+  "wall_time_s": 37554.9,
+  "base_8bit": {
+    "static_gb": 22.97,
+    "task_loss": 0.6519,
+    "acc": 43.8,
+    "prose": 2.4405
+  },
+  "run1_tiny_lora": {
+    "tier": "T0: 5%8b + 20%4b + 75%2b",
+    "eff_bp": 2.03,
+    "peak_train_gb": 12.06,
+    "train_s": 926.8,
+    "lift_4bit_direct": {
+      "static_gb": 15.09,
+      "task_loss": 0.4779,
+      "acc": 90.6,
+      "prose": 2.4203
+    },
+    "lift_4bit_e0": {
+      "static_gb": 15.09,
+      "task_loss": 0.4776,
+      "acc": 90.6,
+      "prose": 2.4206
+    },
+    "lift_8bit_e0": {
+      "static_gb": 22.79,
+      "task_loss": 0.4722,
+      "acc": 89.1,
+      "prose": 2.4241
+    }
+  },
+  "run2_fill32_precision_pb": {
+    "tier": "T0: 5%8b + 20%4b + 75%2b",
+    "eff_bp": 2.03,
+    "tier_history": [
+      {
+        "tier": "T0: 5%8b + 20%4b + 75%2b",
+        "eff_bp": 2.03,
+        "static_gb": 9.13,
+        "prose": 2.9256,
+        "delta_prose": 0.4851
+      }
+    ],
+    "peak_train_gb": 17.19,
+    "train_s": 2960.5,
+    "lift_4bit_direct": {
+      "static_gb": 15.09,
+      "task_loss": 0.6063,
+      "acc": 50.0,
+      "prose": 2.4587
+    },
+    "lift_4bit_e0": {
+      "static_gb": 15.09,
+      "task_loss": 0.6058,
+      "acc": 46.9,
+      "prose": 2.4582
+    },
+    "lift_8bit_e0": {
+      "static_gb": 22.79,
+      "task_loss": 0.6149,
+      "acc": 51.6,
+      "prose": 2.4512
+    }
+  }
+}

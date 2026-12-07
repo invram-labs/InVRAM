@@ -1,0 +1,46 @@
+{
+  "status": "ok",
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "vram_gb": 34.07,
+  "dtype": "torch.float16",
+  "model": "Qwen/Qwen2.5-14B",
+  "task": "gsm8k",
+  "mode": "lora",
+  "total_params_B": 14.77,
+  "n_train": 480,
+  "n_acc": 120,
+  "selected_tier": "T0: 5%8b + 20%4b + 75%2b",
+  "eff_bp": 2.47,
+  "tier_history": [
+    {
+      "tier": "T0: 5%8b + 20%4b + 75%2b",
+      "eff_bp": 2.47,
+      "static_gb": 7.29,
+      "prose": 3.8622,
+      "delta_prose": 1.0853
+    }
+  ],
+  "base_8bit": {
+    "static_gb": 16.19,
+    "task_loss": 0.8462,
+    "gsm_acc": 5.0,
+    "prose": 2.7769
+  },
+  "peak_train_gb": 9.11,
+  "train_s": 582.8,
+  "lifted_8bit": {
+    "Direct": {
+      "static_gb": 16.21,
+      "task_loss": 0.5078,
+      "gsm_acc": 73.3,
+      "prose": 2.7586
+    },
+    "E0_only": {
+      "static_gb": 16.21,
+      "task_loss": 0.5079,
+      "gsm_acc": 72.5,
+      "prose": 2.7583
+    }
+  },
+  "wall_time_s": 4114.5
+}

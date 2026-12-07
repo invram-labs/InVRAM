@@ -1,0 +1,550 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "gpu": "NVIDIA GeForce RTX 4060 (SM89)",
+  "n_acc": 300,
+  "base_16bit": {
+    "static_gb": 3.09,
+    "task_loss": 1.0267,
+    "gsm_acc": 1.7,
+    "prose": 2.9535
+  },
+  "base_8bit": {
+    "static_gb": 2.14,
+    "task_loss": 1.0249,
+    "gsm_acc": 1.7,
+    "prose": 2.9754
+  },
+  "wall_time_s": 35830.6,
+  "lora_tier": "T3: 10%8b + 60%4b + 30%2b",
+  "lora_bp": 3.37,
+  "pb_tier": "T5: 20%8b + 80%4b + 0%2b",
+  "pb_bp": 4.22,
+  "pb_sft_16bit": {
+    "peak_train_gb": 5.57,
+    "train_s": 666.9,
+    "eval_16bit": {
+      "static_gb": 3.11,
+      "task_loss": 0.5441,
+      "gsm_acc": 59.0,
+      "prose": 2.971
+    },
+    "eval_8bit": {
+      "static_gb": 2.15,
+      "task_loss": 0.5452,
+      "gsm_acc": 57.3,
+      "prose": 2.9957
+    }
+  },
+  "pb_sft_packed_0loop": {
+    "peak_train_gb": 4.02,
+    "train_s": 1804.4,
+    "mid_16b_e0": {
+      "static_gb": 3.11,
+      "task_loss": 0.5531,
+      "gsm_acc": 57.3,
+      "prose": 2.957
+    },
+    "lift_16b_e0": {
+      "static_gb": 3.11,
+      "task_loss": 0.5465,
+      "gsm_acc": 58.7,
+      "prose": 2.9445
+    },
+    "lift_8b_e0": {
+      "static_gb": 2.15,
+      "task_loss": 0.5464,
+      "gsm_acc": 56.7,
+      "prose": 2.9597
+    }
+  },
+  "pb_sft_packed_1loop": {
+    "peak_train_gb": 4.02,
+    "train_s": 1803.2,
+    "mid_16b_e0": {
+      "static_gb": 3.11,
+      "task_loss": 0.5531,
+      "gsm_acc": 57.3,
+      "prose": 2.957
+    },
+    "lift_16b_e0": {
+      "static_gb": 3.11,
+      "task_loss": 0.5402,
+      "gsm_acc": 57.0,
+      "prose": 2.9491
+    },
+    "lift_8b_e0": {
+      "static_gb": 2.15,
+      "task_loss": 0.5401,
+      "gsm_acc": 57.0,
+      "prose": 2.968
+    }
+  },
+  "lora_rl_16bit": {
+    "peak_train_gb": 3.97,
+    "rounds": [
+      {
+        "round": 1,
+        "solve_rate": 3.1,
+        "solved_prompts": 12,
+        "winners": 12,
+        "peak_gb": 3.88
+      },
+      {
+        "round": 2,
+        "solve_rate": 33.3,
+        "solved_prompts": 37,
+        "winners": 68,
+        "peak_gb": 3.97
+      },
+      {
+        "round": 3,
+        "solve_rate": 56.0,
+        "solved_prompts": 55,
+        "winners": 101,
+        "peak_gb": 3.97
+      },
+      {
+        "round": 4,
+        "solve_rate": 69.3,
+        "solved_prompts": 52,
+        "winners": 102,
+        "peak_gb": 3.97,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.7896,
+          "gsm_acc": 56.0,
+          "prose": 3.1238
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.7874,
+          "gsm_acc": 55.7,
+          "prose": 3.1378
+        }
+      },
+      {
+        "round": 5,
+        "solve_rate": 63.5,
+        "solved_prompts": 54,
+        "winners": 101,
+        "peak_gb": 3.94
+      },
+      {
+        "round": 6,
+        "solve_rate": 67.2,
+        "solved_prompts": 56,
+        "winners": 107,
+        "peak_gb": 3.94
+      },
+      {
+        "round": 7,
+        "solve_rate": 66.1,
+        "solved_prompts": 55,
+        "winners": 104,
+        "peak_gb": 3.97
+      },
+      {
+        "round": 8,
+        "solve_rate": 62.2,
+        "solved_prompts": 55,
+        "winners": 102,
+        "peak_gb": 3.97,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.6957,
+          "gsm_acc": 59.7,
+          "prose": 3.1444
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.6818,
+          "gsm_acc": 61.7,
+          "prose": 3.162
+        }
+      }
+    ]
+  },
+  "lora_rl_packed_0loop": {
+    "peak_train_gb": 2.24,
+    "rounds": [
+      {
+        "round": 1,
+        "solve_rate": 3.1,
+        "solved_prompts": 12,
+        "winners": 12,
+        "peak_gb": 2.18
+      },
+      {
+        "round": 2,
+        "solve_rate": 38.3,
+        "solved_prompts": 46,
+        "winners": 81,
+        "peak_gb": 2.24
+      },
+      {
+        "round": 3,
+        "solve_rate": 49.7,
+        "solved_prompts": 47,
+        "winners": 91,
+        "peak_gb": 2.24
+      },
+      {
+        "round": 4,
+        "solve_rate": 63.8,
+        "solved_prompts": 54,
+        "winners": 103,
+        "peak_gb": 2.24,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 0.9654,
+          "gsm_acc": 54.3,
+          "prose": 3.0019
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 0.9659,
+          "gsm_acc": 54.3,
+          "prose": 3.0098
+        }
+      },
+      {
+        "round": 5,
+        "solve_rate": 58.1,
+        "solved_prompts": 53,
+        "winners": 100,
+        "peak_gb": 2.21
+      },
+      {
+        "round": 6,
+        "solve_rate": 46.4,
+        "solved_prompts": 48,
+        "winners": 84,
+        "peak_gb": 2.18
+      },
+      {
+        "round": 7,
+        "solve_rate": 52.3,
+        "solved_prompts": 50,
+        "winners": 91,
+        "peak_gb": 2.19
+      },
+      {
+        "round": 8,
+        "solve_rate": 44.3,
+        "solved_prompts": 44,
+        "winners": 82,
+        "peak_gb": 2.24,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.0665,
+          "gsm_acc": 52.0,
+          "prose": 3.0224
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.0654,
+          "gsm_acc": 52.0,
+          "prose": 3.0374
+        }
+      }
+    ]
+  },
+  "lora_rl_packed_outerloop": {
+    "peak_train_gb": 2.24,
+    "rounds": [
+      {
+        "round": 1,
+        "solve_rate": 3.1,
+        "solved_prompts": 12,
+        "winners": 12,
+        "peak_gb": 2.18
+      },
+      {
+        "round": 2,
+        "solve_rate": 35.7,
+        "solved_prompts": 45,
+        "winners": 80,
+        "peak_gb": 2.24
+      },
+      {
+        "round": 3,
+        "solve_rate": 45.1,
+        "solved_prompts": 47,
+        "winners": 88,
+        "peak_gb": 2.24
+      },
+      {
+        "round": 4,
+        "solve_rate": 64.1,
+        "solved_prompts": 56,
+        "winners": 107,
+        "peak_gb": 2.24,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.0346,
+          "gsm_acc": 57.7,
+          "prose": 2.9758
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.0345,
+          "gsm_acc": 56.3,
+          "prose": 2.9823
+        }
+      },
+      {
+        "round": 5,
+        "solve_rate": 60.9,
+        "solved_prompts": 54,
+        "winners": 100,
+        "peak_gb": 2.21
+      },
+      {
+        "round": 6,
+        "solve_rate": 54.2,
+        "solved_prompts": 49,
+        "winners": 91,
+        "peak_gb": 2.19
+      },
+      {
+        "round": 7,
+        "solve_rate": 59.6,
+        "solved_prompts": 57,
+        "winners": 102,
+        "peak_gb": 2.24
+      },
+      {
+        "round": 8,
+        "solve_rate": 46.9,
+        "solved_prompts": 44,
+        "winners": 82,
+        "peak_gb": 2.21,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.1007,
+          "gsm_acc": 63.3,
+          "prose": 3.0021
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.0984,
+          "gsm_acc": 59.3,
+          "prose": 3.0038
+        }
+      }
+    ]
+  },
+  "pb_rl_16bit": {
+    "peak_train_gb": 4.57,
+    "rounds": [
+      {
+        "round": 1,
+        "solve_rate": 3.1,
+        "solved_prompts": 12,
+        "winners": 12,
+        "peak_gb": 4.49
+      },
+      {
+        "round": 2,
+        "solve_rate": 14.3,
+        "solved_prompts": 29,
+        "winners": 45,
+        "peak_gb": 4.55
+      },
+      {
+        "round": 3,
+        "solve_rate": 53.4,
+        "solved_prompts": 54,
+        "winners": 101,
+        "peak_gb": 4.57,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.2936,
+          "gsm_acc": 62.3,
+          "prose": 2.961
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.2926,
+          "gsm_acc": 59.0,
+          "prose": 2.9832
+        }
+      },
+      {
+        "round": 4,
+        "solve_rate": 71.4,
+        "solved_prompts": 58,
+        "winners": 111,
+        "peak_gb": 4.54
+      },
+      {
+        "round": 5,
+        "solve_rate": 70.1,
+        "solved_prompts": 59,
+        "winners": 114,
+        "peak_gb": 4.55
+      },
+      {
+        "round": 6,
+        "solve_rate": 61.2,
+        "solved_prompts": 53,
+        "winners": 101,
+        "peak_gb": 4.54,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.5028,
+          "gsm_acc": 62.0,
+          "prose": 2.9667
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.4997,
+          "gsm_acc": 63.0,
+          "prose": 2.9876
+        }
+      }
+    ]
+  },
+  "pb_rl_packed_0loop": {
+    "peak_train_gb": 3.02,
+    "rounds": [
+      {
+        "round": 1,
+        "solve_rate": 3.1,
+        "solved_prompts": 12,
+        "winners": 12,
+        "peak_gb": 2.96
+      },
+      {
+        "round": 2,
+        "solve_rate": 6.5,
+        "solved_prompts": 19,
+        "winners": 23,
+        "peak_gb": 2.99
+      },
+      {
+        "round": 3,
+        "solve_rate": 6.8,
+        "solved_prompts": 22,
+        "winners": 26,
+        "peak_gb": 3.01,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.1709,
+          "gsm_acc": 20.7,
+          "prose": 2.9455
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.1632,
+          "gsm_acc": 21.0,
+          "prose": 2.9651
+        }
+      },
+      {
+        "round": 4,
+        "solve_rate": 16.9,
+        "solved_prompts": 36,
+        "winners": 53,
+        "peak_gb": 3.02
+      },
+      {
+        "round": 5,
+        "solve_rate": 26.6,
+        "solved_prompts": 46,
+        "winners": 75,
+        "peak_gb": 2.99
+      },
+      {
+        "round": 6,
+        "solve_rate": 31.2,
+        "solved_prompts": 44,
+        "winners": 76,
+        "peak_gb": 2.98,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.1301,
+          "gsm_acc": 56.3,
+          "prose": 2.9536
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.121,
+          "gsm_acc": 55.7,
+          "prose": 2.968
+        }
+      }
+    ]
+  },
+  "pb_rl_packed_outerloop": {
+    "peak_train_gb": 3.02,
+    "rounds": [
+      {
+        "round": 1,
+        "solve_rate": 3.1,
+        "solved_prompts": 12,
+        "winners": 12,
+        "peak_gb": 2.96
+      },
+      {
+        "round": 2,
+        "solve_rate": 6.2,
+        "solved_prompts": 16,
+        "winners": 22,
+        "peak_gb": 2.99
+      },
+      {
+        "round": 3,
+        "solve_rate": 6.8,
+        "solved_prompts": 24,
+        "winners": 26,
+        "peak_gb": 3.01,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.1245,
+          "gsm_acc": 12.7,
+          "prose": 2.9484
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.1192,
+          "gsm_acc": 19.3,
+          "prose": 2.9789
+        }
+      },
+      {
+        "round": 4,
+        "solve_rate": 11.7,
+        "solved_prompts": 30,
+        "winners": 39,
+        "peak_gb": 3.02
+      },
+      {
+        "round": 5,
+        "solve_rate": 23.4,
+        "solved_prompts": 46,
+        "winners": 74,
+        "peak_gb": 3.01
+      },
+      {
+        "round": 6,
+        "solve_rate": 28.1,
+        "solved_prompts": 43,
+        "winners": 72,
+        "peak_gb": 2.92,
+        "eval_16bit": {
+          "static_gb": 3.11,
+          "task_loss": 1.184,
+          "gsm_acc": 50.3,
+          "prose": 2.9487
+        },
+        "eval_8bit": {
+          "static_gb": 2.15,
+          "task_loss": 1.1684,
+          "gsm_acc": 53.0,
+          "prose": 2.9769
+        }
+      }
+    ]
+  }
+}

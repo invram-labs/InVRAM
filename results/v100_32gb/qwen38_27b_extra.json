@@ -1,0 +1,40 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "total_params_B": 26.9,
+  "gpu": "Tesla V100-PCIE-32GB (SM70)",
+  "run2b_fill32_cap_pb": {
+    "tier": "T6: 40%8b + 60%4b + 0%2b",
+    "eff_bp": 4.67,
+    "peak_train_gb": 25.06,
+    "train_s": 2674.7,
+    "lift_4bit_direct": {
+      "static_gb": 15.09,
+      "task_loss": 0.4722,
+      "acc": 84.4,
+      "prose": 2.4464
+    },
+    "lift_4bit_e0": {
+      "static_gb": 15.1,
+      "task_loss": 0.4722,
+      "acc": 85.9,
+      "prose": 2.4456
+    },
+    "lift_8bit_e0": {
+      "static_gb": 22.8,
+      "task_loss": 0.4632,
+      "acc": 85.9,
+      "prose": 2.4428
+    }
+  },
+  "wall_time_s": 12333.1,
+  "run3_64k_context": {
+    "tier": "T0: 5%8b + 20%4b + 75%2b",
+    "eff_bp": 2.03,
+    "ladder_48k_64k": [
+      {
+        "seq_len": 49152,
+        "status": "OOM"
+      }
+    ]
+  }
+}

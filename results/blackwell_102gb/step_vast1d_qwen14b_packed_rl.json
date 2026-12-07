@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (SM120)",
+  "vram_gb": 101.97,
+  "dtype": "torch.bfloat16",
+  "model": "Qwen/Qwen2.5-14B",
+  "task": "gsm8k",
+  "mode": "decoupled_rl",
+  "total_params_B": 14.77,
+  "n_train": 480,
+  "n_acc": 120,
+  "selected_tier": "T0: 5%8b + 20%4b + 75%2b",
+  "eff_bp": 2.47,
+  "tier_history": [
+    {
+      "tier": "T0: 5%8b + 20%4b + 75%2b",
+      "eff_bp": 2.47,
+      "static_gb": 7.29,
+      "prose": 3.8499,
+      "delta_prose": 1.084
+    }
+  ],
+  "base_8bit": {
+    "static_gb": 16.19,
+    "task_loss": 0.8406,
+    "gsm_acc": 9.2,
+    "prose": 2.7659
+  },
+  "rl_updater": "lora",
+  "rl_rounds": [
+    {
+      "round": 1,
+      "updater": "lora",
+      "solve_rate": 11.7,
+      "solved_prompts": 19,
+      "winners": 28,
+      "peak_train_gb": 8.52,
+      "train_s": 89.5,
+      "eval_8bit": {
+        "static_gb": 16.2,
+        "task_loss": 0.8914,
+        "gsm_acc": 17.5,
+        "prose": 2.7801
+      }
+    },
+    {
+      "round": 2,
+      "updater": "lora",
+      "solve_rate": 13.7,
+      "solved_prompts": 25,
+      "winners": 33,
+      "peak_train_gb": 8.54,
+      "train_s": 88.0,
+      "eval_8bit": {
+        "static_gb": 16.2,
+        "task_loss": 0.9013,
+        "gsm_acc": 23.3,
+        "prose": 2.7696
+      }
+    },
+    {
+      "round": 3,
+      "updater": "lora",
+      "solve_rate": 20.3,
+      "solved_prompts": 31,
+      "winners": 46,
+      "peak_train_gb": 8.54,
+      "train_s": 87.3,
+      "eval_8bit": {
+        "static_gb": 16.2,
+        "task_loss": 0.8352,
+        "gsm_acc": 26.7,
+        "prose": 2.7456
+      }
+    }
+  ],
+  "wall_time_s": 3726.2
+}

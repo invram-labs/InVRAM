@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (SM120)",
+  "vram_gb": 101.97,
+  "dtype": "torch.bfloat16",
+  "model": "Qwen/Qwen2.5-14B",
+  "task": "gsm8k",
+  "mode": "control_16bit_badam",
+  "total_params_B": 14.77,
+  "n_train": 480,
+  "n_acc": 120,
+  "base_16bit": {
+    "static_gb": 29.69,
+    "task_loss": 0.8488,
+    "gsm_acc": 7.5,
+    "prose": 2.7732
+  },
+  "peak_train_gb": 35.22,
+  "train_s": 116.9,
+  "eval_16bit": {
+    "static_gb": 29.71,
+    "task_loss": 0.5215,
+    "gsm_acc": 77.5,
+    "prose": 2.7766
+  },
+  "eval_8bit": {
+    "static_gb": 16.21,
+    "task_loss": 0.5204,
+    "gsm_acc": 82.5,
+    "prose": 2.7701
+  },
+  "wall_time_s": 722.9
+}
