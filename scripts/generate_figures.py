@@ -86,47 +86,54 @@ def fig1_hero_27b():
 
     # Panel A: Accuracy
     b1 = ax1.bar(x - w/2, acc_16, w, label="Native 16-bit Control (102 GB Blackwell)", color=SLATE, edgecolor="white")
-    b2 = ax1.bar(x + w/2, acc_ours, w, label="Ours: Packed 2–4.7 b/p + E0-Lift", color=CORAL, edgecolor="white")
+    b2 = ax1.bar(x + w/2, acc_ours, w, label="InVRAM Packed Surrogate + Lift (2.0–4.7 nom. b/p)", color=CORAL, edgecolor="white")
     ax1.axhline(v2a["base_16bit"]["gsm_acc"], color="#999999", linestyle=":", linewidth=1.3, label=f"Untrained Base ({v2a['base_16bit']['gsm_acc']:.1f}% 16b / 42.2% 8b)")
     ax1.set_xticks(x)
     ax1.set_xticklabels(regimes, fontsize=10.5)
     ax1.set_ylabel("GSM8K Accuracy (%, Matched 8-bit Eval, n=64)")
-    ax1.set_ylim(0, 122)
-    ax1.set_title("A. Matched 8-bit Eval on Qwen3.8-27B (26.9B)")
-    ax1.legend(loc="upper center", ncol=1, fontsize=8.6, framealpha=0.95)
+    ax1.set_ylim(0, 126)
+    ax1.set_title("A. Matched 8-bit Eval on Qwen3.8-27B (26.9B, n=64)")
+    ax1.legend(loc="upper center", ncol=1, fontsize=8.4, framealpha=0.95)
 
     for bar in b1:
         h = bar.get_height()
-        ax1.text(bar.get_x() + bar.get_width()/2, h + 1.6, f"{h:.1f}%", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#444444")
+        k = int(round(h * 64 / 100))
+        ax1.text(bar.get_x() + bar.get_width()/2, h + 1.5, f"{h:.1f}%\n({k}/64)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#444444")
     for idx, bar in enumerate(b2):
         h = bar.get_height()
-        delta = acc_ours[idx] - acc_16[idx]
-        lbl = f"{h:.1f}%" if abs(delta) < 0.2 else f"{h:.1f}%\n({delta:+.1f})"
-        ax1.text(bar.get_x() + bar.get_width()/2, h + 1.6, lbl, ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=CORAL)
+        k = int(round(h * 64 / 100))
+        ax1.text(bar.get_x() + bar.get_width()/2, h + 1.5, f"{h:.1f}%\n({k}/64)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=CORAL)
 
-    # Panel B: Peak Training VRAM
+    # Panel B: Peak Training VRAM (with 8-bit RL eval resident peak annotated)
     v1 = ax2.bar(x - w/2, vram_16, w, label="Native 16-bit Control", color=SLATE, edgecolor="white")
-    v2 = ax2.bar(x + w/2, vram_ours, w, label="Ours (Packed + E0-Lift)", color=TEAL, edgecolor="white")
+    v2 = ax2.bar(x + w/2, vram_ours, w, label="InVRAM Backward Peak", color=TEAL, edgecolor="white")
+    rl_eval_gb = vb2b["rl_rounds"][-1]["eval_8bit"]["static_gb"]
+    ax2.bar([x[2] + w/2], [rl_eval_gb - vram_ours[2]], w, bottom=[vram_ours[2]],
+            color=TEAL, alpha=0.22, edgecolor=TEAL, linestyle="--", linewidth=1.2,
+            label=f"8-bit RL Rollout/Eval Resident ({rl_eval_gb:.1f} GB)")
     ax2.axhline(32.0, color=NAVY, linestyle="--", linewidth=1.2, alpha=0.8)
-    ax2.text(2.45, 33.2, "32 GB GPU (V100 / RTX 5090)", ha="right", va="bottom", fontsize=8.4, color=NAVY, fontweight="bold",
-             bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=1.2))
-    ax2.axhline(16.0, color=TEAL, linestyle=":", linewidth=1.2, alpha=0.85)
-    ax2.text(1.0, 17.0, "16 GB GPU", ha="center", va="bottom", fontsize=8.4, color=TEAL, fontweight="bold",
-             bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=1.2))
+    ax2.text(0.02, 33.4, "32 GB GPU (V100 / 5090)", ha="left", va="bottom", fontsize=8.0, color=NAVY, fontweight="bold",
+             bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", pad=1.2))
+    ax2.axhline(16.0, color=TEAL, linestyle=":", linewidth=1.2, alpha=0.85, label="16 GB GPU Line")
     ax2.set_xticks(x)
     ax2.set_xticklabels(["LoRA\nSFT", "Full-Weight\nPB/BAdam", "2-Rd\nRL"], fontsize=10.5)
-    ax2.set_ylabel("Peak Training VRAM (GB)")
-    ax2.set_ylim(0, 74)
-    ax2.set_title("B. Peak Training VRAM (2.5×–4.6× Less)")
+    ax2.set_ylabel("Peak GPU Memory (GB)")
+    ax2.set_ylim(0, 88)
+    ax2.set_title("B. Training Peak & RL 8-bit Rollout/Eval VRAM")
+    ax2.legend(loc="upper right", fontsize=7.6, framealpha=0.94, ncol=1)
     for bar in v1:
         h = bar.get_height()
-        ax2.text(bar.get_x() + bar.get_width()/2, h + 1.2, f"{h:.1f}G", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color="#444444")
+        ax2.text(bar.get_x() + bar.get_width()/2, h + 1.2, f"{h:.1f}G", ha="center", va="bottom", fontsize=8.9, fontweight="bold", color="#444444")
     for idx, bar in enumerate(v2):
         h = bar.get_height()
-        ratio = vram_16[idx] / h
-        ax2.text(bar.get_x() + bar.get_width()/2, h + 1.2, f"{h:.1f}G\n({ratio:.1f}×)", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=TEAL)
+        if idx == 2:
+            ax2.text(bar.get_x() + bar.get_width()/2, h / 2, f"{h:.1f}G\ntrain", ha="center", va="center", fontsize=8.0, fontweight="bold", color="white")
+            ax2.text(bar.get_x() + bar.get_width()/2, (h + rl_eval_gb) / 2, f"{rl_eval_gb:.1f}G\n8b-eval", ha="center", va="center", fontsize=8.0, fontweight="bold", color=NAVY)
+        else:
+            ratio = vram_16[idx] / h
+            ax2.text(bar.get_x() + bar.get_width()/2, h + 1.2, f"{h:.1f}G\n({ratio:.1f}×)", ha="center", va="bottom", fontsize=8.9, fontweight="bold", color=TEAL)
 
-    fig.suptitle("Train Low, Lift Clean — Matched 27B Showdown Across SFT, Full-Weight & RL", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("InVRAM — Matched 27B Showdown Across SFT, Full-Weight & Verifiable RL", fontsize=13.2, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(os.path.join(OUT_DIR, "fig1_hero_27b_showdown.png"), dpi=300)
     plt.close(fig)
@@ -194,7 +201,7 @@ def fig2_e0_and_isonorm():
     ax2.set_ylabel("Prose Loss Drift vs. Base  (ΔProse, lower = cleaner)")
     ax2.set_title("B. Iso-Update-Norm RL Control (Llama-3.1-8B, n=150)")
 
-    fig.suptitle("Mechanism Proof — Directional E0-Lift Is Not Shrinkage, and RL Stability Is Not Step-Size", fontsize=13, fontweight="bold", y=0.99)
+    fig.suptitle("Controls — Directional E0 vs. Shrinkage, and Iso-Update-Norm RL Prose Drift", fontsize=12.8, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(os.path.join(OUT_DIR, "fig2_e0_vs_shrinkage_and_isonorm.png"), dpi=300)
     plt.close(fig)
@@ -212,37 +219,34 @@ def fig3_scale_and_pb_fix():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.9))
 
-    # Panel A: T0 (75% 2-bit) delta_prose vs Model Scale
-    scales = [1.54, 7.62, 14.77, 26.90]
-    labels = ["Qwen2.5\n1.5B", "Qwen2.5\n7B", "Qwen2.5\n14B", "Qwen3.8\n27B"]
+    # Panel A: T0 (75% 2-bit) delta_prose across checkpoints (including Qwen2.5-3B!)
+    labels = ["Qwen2.5\n1.5B", "Qwen2.5\n3B", "Qwen2.5\n7B", "Qwen2.5\n14B", "Qwen3.8\n27B*"]
     dprose = [
         e17["tier_history"][0]["delta_prose"],
+        e15["Qwen/Qwen2.5-3B"]["tier_history"][0]["delta_prose"],
         s3b["tier_history"][0]["delta_prose"],
         s4b["tier_history"][0]["delta_prose"],
         p27["run2_fill32_precision_pb"]["tier_history"][0]["delta_prose"],
     ]
-    ax1.plot(scales, dprose, marker="o", markersize=9, linewidth=2.5, color=NAVY, zorder=4)
+    bar_cols = [LIGHT_NAVY, "#c94c4c", LIGHT_NAVY, LIGHT_NAVY, TEAL]
+    xp = np.arange(len(labels))
+    pbars = ax1.bar(xp, dprose, width=0.56, color=bar_cols, edgecolor="white", zorder=4)
     ax1.axhline(0.6, color=CORAL, linestyle="--", linewidth=1.6, label="Coherence Gate Ceiling (ΔProse ≤ 0.6)")
-    ax1.fill_between([0, 30], 0, 0.6, color=TEAL, alpha=0.10, label="Safe Training Zone (Clean Full-Weight & RL)")
-    for s, d, lbl in zip(scales, dprose, labels):
-        if s == 1.54:
-            xy_t = (s + 2.8, d + 0.15)
-        elif s == 7.62:
-            xy_t = (s + 1.2, d + 0.52)
-        elif s == 14.77:
-            xy_t = (s + 0.4, d + 0.42)
-        else:
-            xy_t = (s - 0.4, d + 0.40)
-        ax1.annotate(f"{lbl}\n(+{d:.2f})", (s, d), xytext=xy_t, ha="center", fontsize=8.8, fontweight="bold", color=NAVY)
-    ax1.set_xlim(0, 30.5)
-    ax1.set_ylim(0, 5.6)
-    ax1.set_xlabel("Model Parameters (Billions)")
-    ax1.set_ylabel("T0 (75% 2-bit) Base Prose Degradation  (ΔProse)")
-    ax1.set_title("A. Scale-Tolerance Law (75% 2-Bit Surrogate)")
-    ax1.legend(loc="upper right", fontsize=8.6)
+    ax1.fill_between([-0.55, 4.55], 0, 0.6, color=TEAL, alpha=0.12, label="Pass Zone (Clean Full-Weight & RL)")
+    for bar, d in zip(pbars, dprose):
+        ax1.text(bar.get_x() + bar.get_width()/2, d + 0.25, f"+{d:.2f}", ha="center", va="bottom",
+                 fontsize=9.2, fontweight="bold", color="#c94c4c" if d > 6 else (TEAL if d <= 0.6 else NAVY))
+    ax1.set_xticks(xp)
+    ax1.set_xticklabels(labels, fontsize=9.5)
+    ax1.set_xlim(-0.55, 4.55)
+    ax1.set_ylim(0, 11.8)
+    ax1.set_xlabel("Checkpoint (*Qwen3.8-27B is hybrid Gated DeltaNet + attention)")
+    ax1.set_ylabel("T0 (75% 2-bit) Base Prose Drift  (ΔProse)")
+    ax1.set_title("A. T0 Prose Drift Is Checkpoint-Specific", fontsize=11.5)
+    ax1.legend(loc="upper right", fontsize=8.4)
 
     # Panel B: Paradigm B 2x2 Fix Ablation (Qwen2.5-1.5B & Qwen2.5-7B)
-    cats = ["1.5B\nOld PB", "1.5B\nFix B\nOnly", "1.5B\nFix A\nOnly", "1.5B\nFix A+B\n(Ours)", "1.5B\n16b\nBAdam", "7B\nOld PB", "7B\nFix A+B\n(Ours)", "7B\n16b\nBAdam"]
+    cats = ["1.5B\nOld PB", "1.5B\nFix B\nOnly", "1.5B\nFix A\nOnly\n(2.84G)", "1.5B\nFix A+B\n(2.87G)", "1.5B\n16b\nBAdam", "7B\nOld PB", "7B\nFix A+B\n(10.1G)", "7B\n16b\nBAdam"]
     vals = [
         e15["Qwen/Qwen2.5-1.5B"]["packed_paradigm_b"]["lift_8bit_direct"]["gsm_acc"],
         e16["Qwen/Qwen2.5-1.5B"]["arms"]["FixB_DeltaBuffer_Only"]["lift_16bit_e0"]["gsm_acc"],
@@ -258,15 +262,15 @@ def fig3_scale_and_pb_fix():
     bars = ax2.bar(x, vals, width=0.62, color=colors, edgecolor="white")
     ax2.axvline(4.5, color="#bbbbbb", linestyle="-", linewidth=1.0)
     ax2.set_xticks(x)
-    ax2.set_xticklabels(cats, fontsize=8.5)
+    ax2.set_xticklabels(cats, fontsize=8.1)
     ax2.set_ylabel("GSM8K Accuracy (%, n=150)")
     ax2.set_ylim(0, 92)
-    ax2.set_title("B. Paradigm B 2×2 Fix Ablation (1.5B & 7B)")
+    ax2.set_title("B. Paradigm B 2×2 Ablation (+0.03 GB Buffer)", fontsize=11.5)
     for bar in bars:
         h = bar.get_height()
         ax2.text(bar.get_x() + bar.get_width()/2, h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
 
-    fig.suptitle("Coherence Gate & Continuous Delta Buffer — Empirical Scaling Law and Ablation", fontsize=13, fontweight="bold", y=0.99)
+    fig.suptitle("Why the Coherence Gate Matters & Paradigm B Residual-Buffer Ablation", fontsize=13, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(os.path.join(OUT_DIR, "fig3_scale_tolerance_and_pb_fix.png"), dpi=300)
     plt.close(fig)
@@ -352,7 +356,7 @@ def fig5_vram_and_16k():
     ax1.bar(x - w/2, v16, w, label="Native 16-bit LoRA", color=SLATE, edgecolor="white")
     ax1.bar(x + w/2, vours, w, label="Ours: Packed 2.0–3.7 b/p LoRA", color=TEAL, edgecolor="white")
     ax1.axhline(12.0, color=CORAL, linestyle="--", linewidth=1.2, alpha=0.85)
-    ax1.text(-0.42, 13.0, "12 GB GPU (27B fits @ 12.1 GB!)", fontsize=8.3, color=CORAL, fontweight="bold",
+    ax1.text(-0.42, 13.0, "12 GB GPU (27B LoRA @ 12.1 GB)", fontsize=8.3, color=CORAL, fontweight="bold",
              bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", pad=1.2))
     ax1.axhline(32.0, color=NAVY, linestyle=":", linewidth=1.1, alpha=0.8)
     ax1.text(-0.42, 33.2, "32 GB GPU (V100 / RTX 5090)", fontsize=8.3, color=NAVY, fontweight="bold",

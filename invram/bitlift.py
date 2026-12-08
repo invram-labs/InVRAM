@@ -101,14 +101,27 @@ def build_sensitivity_tier_bits(
     frac_8b: float,
     frac_4b: float,
     tiny_threshold: int = 1_000_000,
+    include_group_metadata: bool = False,
+    group_size: int = 64,
 ) -> Tuple[Dict[str, int], float]:
     """Assign 8-bit / 4-bit / 2-bit per linear layer ordered from highest to lowest sensitivity.
 
-    Returns (tier_bits_dict, effective_bits_per_param).
+    Returns ``(tier_bits_dict, bits_per_param)`` across the packed linear layers.
+
+    Bit-accounting note:
+      - With ``include_group_metadata=False`` (default, matching the ``eff_bp`` field
+        recorded in ``results/``), returns **nominal payload bits per quantized linear
+        weight** (e.g., ``2.03 b/p`` on Qwen3.8-27B ``T0``).
+      - With ``include_group_metadata=True``, adds per-group FP16 ``scale + lo``
+        metadata (``32 / group_size`` bits, i.e., ``+0.50 b/p`` at ``group_size=64``,
+        giving ``~2.53 b/p`` across packed linear layers; full resident GPU memory
+        including unquantized embeddings, LM head, and norms is ``9.13 GB`` for
+        ``26.9B`` parameters, or ``~2.72 b/p`` end-to-end).
     """
     n = len(ranked_names)
     n8 = max(1, int(round(n * frac_8b)))
     n4 = max(0, int(round(n * frac_4b)))
+    meta_bp = (32.0 / group_size) if include_group_metadata else 0.0
     tier_bits: Dict[str, int] = {}
     tot_params = 0
     tot_bits = 0.0
@@ -122,8 +135,7 @@ def build_sensitivity_tier_bits(
             b = 2
         tier_bits[name] = b
         tot_params += p
-        # Account for fp16 scale + lo overhead (32 bits per 64-element group = +0.5 b/p)
-        tot_bits += p * (b + 0.5)
+        tot_bits += p * (b + meta_bp)
     eff_bp = tot_bits / max(1, tot_params)
     return tier_bits, round(eff_bp, 2)
 

@@ -11,10 +11,6 @@ from typing import Dict, List, Optional, Tuple
 
 import torch
 import torch.nn as nn
-from accelerate import init_empty_weights
-from huggingface_hub import snapshot_download
-from safetensors import safe_open
-from transformers import AutoConfig, AutoModelForCausalLM
 
 from invram.bitlift import apply_bitlift_delta
 from invram.packed_layers import PackedLowBitLinear
@@ -160,6 +156,7 @@ def merge_lora_with_bitlift(
 def resolve_hf_snapshot(model_id: str, cache_dir: Optional[str] = None) -> str:
     if os.path.isdir(model_id):
         return model_id
+    from huggingface_hub import snapshot_download
     return snapshot_download(
         repo_id=model_id,
         cache_dir=cache_dir,
@@ -175,6 +172,7 @@ def _build_shard_map(snapshot_dir: str) -> Dict[str, str]:
         return {k: os.path.join(snapshot_dir, v) for k, v in wm.items()}
     single = os.path.join(snapshot_dir, "model.safetensors")
     if os.path.exists(single):
+        from safetensors import safe_open
         with safe_open(single, framework="pt", device="cpu") as sf:
             return {k: single for k in sf.keys()}
     raise FileNotFoundError(f"No safetensors checkpoint found in {snapshot_dir}")
@@ -193,6 +191,10 @@ def scan_sensitivity_sharded(
     cache_dir: Optional[str] = None,
 ) -> Tuple[str, List[str], Dict[str, int], Dict[str, float]]:
     """Scan a sharded safetensors model one shard at a time (<6 GB CPU RAM even for 27B)."""
+    from accelerate import init_empty_weights
+    from safetensors import safe_open
+    from transformers import AutoConfig, AutoModelForCausalLM
+
     snap = resolve_hf_snapshot(model_id, cache_dir=cache_dir)
     cfg = AutoConfig.from_pretrained(snap, trust_remote_code=True)
     if hasattr(cfg, "text_config"):
@@ -242,6 +244,10 @@ def load_packed_model_sharded(
     scalar_lambda: float = 1.0,
 ) -> nn.Module:
     """Stream safetensors one shard at a time directly into packed uint8 GPU modules (<6 GB RAM)."""
+    from accelerate import init_empty_weights
+    from safetensors import safe_open
+    from transformers import AutoConfig, AutoModelForCausalLM
+
     cfg = AutoConfig.from_pretrained(snapshot_dir, trust_remote_code=True)
     if hasattr(cfg, "text_config"):
         cfg = cfg.text_config
