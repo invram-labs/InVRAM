@@ -1,9 +1,11 @@
 # InVRAM — Train Low, Lift Clean (`BitLift`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24983170.svg)](https://doi.org/10.5281/zenodo.24983170)
+
 **Single-GPU SFT, Full-Weight Training, and Verifiable RL on Sub-4-Bit Surrogates.**
 
 *By **Christopher J. H. Christensen** (CJ Workspace · `chris@cjworkspace.com`)*
-*Read the full Empirical Systems Technical Report: **[REPORT.md](REPORT.md)** · arXiv LaTeX: **[paper/invram_bitlift.tex](paper/invram_bitlift.tex)***
+*Read the full Empirical Systems Technical Report: **[REPORT.md](REPORT.md)** · Zenodo Preprint DOI: **[10.5281/zenodo.24983170](https://doi.org/10.5281/zenodo.24983170)** · arXiv LaTeX: **[paper/invram_bitlift.tex](paper/invram_bitlift.tex)***
 
 ---
 
@@ -119,9 +121,11 @@ python scripts/generate_figures.py
 
 ```bibtex
 @misc{christensen2026invram,
-  title  = {InVRAM: Single-GPU SFT, Full-Weight Training, and Verifiable RL on Sub-4-Bit Surrogates with BitLift},
-  author = {Christopher J. H. Christensen},
-  year   = {2026},
-  note   = {CJ Workspace Technical Report, v1.0}
+  title     = {InVRAM: Single-GPU SFT, Full-Weight Training, and Verifiable RL on Sub-4-Bit Surrogates with BitLift},
+  author    = {Christopher J. H. Christensen},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24983170},
+  url       = {https://doi.org/10.5281/zenodo.24983170}
 }
 ```
