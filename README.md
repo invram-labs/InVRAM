@@ -4,7 +4,7 @@
 
 **Single-GPU SFT, Full-Weight Training, and Verifiable RL on Sub-4-Bit Surrogates.**
 
-*By **Christopher J. H. Christensen** (CJ Workspace · `chris@cjworkspace.com`)*
+*By **Christopher J. H. Christensen** (InVRAM Labs™ · https://invram.ai · `enterprise@invram.ai`)*
 *Read the full Empirical Systems Technical Report: **[REPORT.md](REPORT.md)** · Zenodo Preprint DOI: **[10.5281/zenodo.24983170](https://doi.org/10.5281/zenodo.24983170)** · arXiv LaTeX: **[paper/invram_bitlift.tex](paper/invram_bitlift.tex)***
 
 ---
@@ -86,7 +86,7 @@ python scripts/generate_figures.py
 ## What's Open (`v0.1` AGPL-3.0) vs. InVRAM Pro (Wave 2)
 
 - **Open in this `AGPL-3.0` Repository:** Core `BitLift` optional $E_0$-decontamination & Coherence Gate ladder, real `uint8` `2b/4b/8b` `PackedLowBitLinear`, **27B-capable shard-by-shard packer**, standalone **SFT + comparison** and **Reverse-Asymmetric Verifiable RL** scripts (with custom JSONL & verifier hooks), step-by-step **[GUIDE.md](GUIDE.md)**, and **all 34 verified raw JSON benchmark logs**.
-- **InVRAM Pro / Commercial Engine (CJ Workspace):** Fused Triton/CUDA `2b/4b/8b` unpack-GEMM kernels (`2×–4×` speedup), exact $O(L)$ chunked causal SDPA (`16K+` long-context backprop), full-weight rotating Paradigm B + continuous residual buffer engine, and turnkey **nightly on-prem self-improving RL for vLLM/Ollama fleets**. Contact **`chris@cjworkspace.com`** for commercial licensing or early access.
+- **InVRAM Pro / Commercial Engine (InVRAM Labs™):** Fused Triton/CUDA `2b/4b/8b` unpack-GEMM kernels (`2×–4×` speedup), exact $O(L)$ chunked causal SDPA (`16K+` long-context backprop), full-weight rotating Paradigm B + continuous residual buffer engine, and turnkey **nightly on-prem self-improving RL for vLLM/Ollama fleets**. Contact **`enterprise@invram.ai` · [https://invram.ai](https://invram.ai)** for commercial licensing or early access.
 
 ---
 
@@ -115,7 +115,7 @@ python scripts/generate_figures.py
 
 **Commercial / Proprietary Licensing:** If you want to embed InVRAM / BitLift into a closed-source product, hosted service, or enterprise workflow without AGPL obligations—or want early access to our upcoming fused Triton/CUDA kernels and on-prem nightly RL engine—please contact:
 
-- **Christopher J. H. Christensen** (CJ Workspace) — **`chris@cjworkspace.com`**
+- **Christopher J. H. Christensen** (InVRAM Labs™) — **`enterprise@invram.ai` · [https://invram.ai](https://invram.ai)**
 
 ## Citation
 
