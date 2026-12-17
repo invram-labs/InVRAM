@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Christopher J. H. Christensen (CJ Workspace, chris@cjworkspace.com)
+# Copyright (C) 2026 Christopher J. H. Christensen (InVRAM Labs, enterprise@invram.ai)
 """10-second verification script demonstrating BitLift E0-decontamination & uint8 packing."""
 from __future__ import annotations
 

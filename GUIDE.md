@@ -133,4 +133,4 @@ python scripts/generate_figures.py
 
 ## Want Faster Kernels, 16K Long-Context, Full-Weight PB, or Nightly On-Prem RL?
 
-This open **AGPL-3.0** reference repo runs pure-PyTorch `uint8` unpacking for 100% transparency and personal/research use. For the upcoming **InVRAM Pro** runtime—featuring **fused Triton/CUDA `2b/4b/8b` kernels (`3×–5×` speedup)**, **exact $O(L)$ chunked SDPA (`16K+` context)**, **full-weight rotating Paradigm B**, and **turnkey nightly on-prem vLLM self-improving RL**—contact **Christopher J. H. Christensen** at **`chris@cjworkspace.com`**.
+This open **AGPL-3.0** reference repo runs pure-PyTorch `uint8` unpacking for 100% transparency and personal/research use. For the upcoming **InVRAM Pro** runtime—featuring **fused Triton/CUDA `2b/4b/8b` kernels (`3×–5×` speedup)**, **exact $O(L)$ chunked SDPA (`16K+` context)**, **full-weight rotating Paradigm B**, and **turnkey nightly on-prem vLLM self-improving RL**—contact **Christopher J. H. Christensen** at **`enterprise@invram.ai`**.

@@ -1,7 +1,7 @@
 # InVRAM: Single-GPU SFT, Full-Weight Training, and Verifiable RL on Sub-4-Bit Surrogates with BitLift
 
 **Christopher J. H. Christensen**
-CJ Workspace · `chris@cjworkspace.com`
+InVRAM Labs · `enterprise@invram.ai`
 *Empirical Systems Technical Report — v1.0 (Reference PyTorch Release, GNU AGPL-3.0 Dual-Licensed)*
 
 ---
@@ -265,4 +265,4 @@ Across **full 2-epoch GSM8K (`7,473 × 2 = 1,868` optimizer steps)** and **6–8
 ## 9. Roadmap & Commercial Licensing
 
 - **Wave 2 (Next):** Fused Triton/CUDA `2b/4b/8b` unpack-GEMM kernels (`2×–4×` speedup), full 1,319-question multi-seed `4-bit QLoRA` vs. `InVRAM Direct` vs. `InVRAM E0_only` benchmark suite, native vLLM/HF drop-in for nightly on-prem verifiable RL, fused 3D MoE packing, and 70B+ streaming.
-- **License:** This reference repository is released under **GNU AGPL-3.0**. For proprietary, closed-source, or commercial licensing—or custom fused-kernel / on-prem deployment engagements—contact **Christopher J. H. Christensen** at **`chris@cjworkspace.com`**.
+- **License:** This reference repository is released under **GNU AGPL-3.0**. For proprietary, closed-source, or commercial licensing—or custom fused-kernel / on-prem deployment engagements—contact **Christopher J. H. Christensen** at **`enterprise@invram.ai`**.

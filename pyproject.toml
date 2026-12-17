@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "AGPL-3.0-only"}
 requires-python = ">=3.10"
 authors = [
-    {name = "Christopher J. H. Christensen", email = "chris@cjworkspace.com"}
+    {name = "Christopher J. H. Christensen", email = "enterprise@invram.ai"}
 ]
 keywords = ["llm", "quantization", "lora", "rl", "vram", "low-bit-training", "bitlift", "invram"]
 dependencies = [

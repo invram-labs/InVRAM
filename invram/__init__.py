@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Christopher J. H. Christensen (CJ Workspace, chris@cjworkspace.com)
-# Dual-licensed: AGPL-3.0 or Commercial License (contact chris@cjworkspace.com).
+# Copyright (C) 2026 Christopher J. H. Christensen (InVRAM Labs, enterprise@invram.ai)
+# Dual-licensed: AGPL-3.0 or Commercial License (contact enterprise@invram.ai).
 """InVRAM + BitLift: Single-GPU SFT & Verifiable RL Inside the Inference VRAM Footprint."""
 
 from invram.bitlift import (
